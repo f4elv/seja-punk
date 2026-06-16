@@ -1,27 +1,121 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #15141a;
-  --foreground: #f4f1ea;
-
-  --primary: #e8362a;
-  --secondary: #f2e26b;
-
-  --card: #1d1b22;
-  --border: #2a2830;
-  --muted: #9b98a1;
-
-  --radius: 12px;
-
+@theme inline {
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
 }
 
-.light {
-  --background: #f4f1ea;
-  --foreground: #15141a;
+:root {
+  --radius: 0.75rem;
 
-  --card: #ffffff;
-  --border: #e3ddd3;
+  --background: 36 25% 94%;
+  --foreground: 240 11% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 11% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 11% 12%;
+
+  --primary: 4 79% 54%;
+  --primary-foreground: 36 25% 94%;
+
+  --secondary: 54 83% 68%;
+  --secondary-foreground: 240 11% 12%;
+
+  --muted: 36 12% 88%;
+  --muted-foreground: 240 5% 45%;
+
+  --accent: 36 12% 90%;
+  --accent-foreground: 240 11% 12%;
+
+  --border: 36 10% 84%;
+  --input: 36 10% 84%;
+
+  --ring: 4 79% 54%;
+}
+
+.dark {
+  --background: 240 11% 12%;
+  --foreground: 36 25% 94%;
+
+  --card: 240 10% 16%;
+  --card-foreground: 36 25% 94%;
+
+  --popover: 240 10% 16%;
+  --popover-foreground: 36 25% 94%;
+
+  --primary: 4 79% 54%;
+  --primary-foreground: 36 25% 94%;
+
+  --secondary: 54 83% 68%;
+  --secondary-foreground: 240 11% 12%;
+
+  --muted: 240 8% 22%;
+  --muted-foreground: 240 5% 70%;
+
+  --accent: 240 8% 22%;
+  --accent-foreground: 36 25% 94%;
+
+  --border: 240 8% 24%;
+  --input: 240 8% 24%;
+
+  --ring: 4 79% 54%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
 }
