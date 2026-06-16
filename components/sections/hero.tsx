@@ -50,7 +50,7 @@ export function Hero() {
           right-4
           top-20
           hidden
-          -rotate-[32deg]
+          rotate-[-32deg]
           font-display
           font-black
           leading-none

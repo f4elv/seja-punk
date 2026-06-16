@@ -6,10 +6,10 @@ export function EditorialGrid() {
         absolute
         inset-0
         -z-10
-        opacity-40
+        opacity-90
 
         bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)]
-        bg-[size:64px_64px]
+        bg-size-64px_64px
       "
     />
   );
