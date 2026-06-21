@@ -67,7 +67,7 @@ export async function updateArticle(formData: FormData) {
     tagIds: formData.getAll("tagIds"),
   });
 
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const { tagIds, ...data } = parsed.data;
 
