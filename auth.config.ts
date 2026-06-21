@@ -1,7 +1,7 @@
-import type { NextAuthOptions } from "next-auth"; // ← aqui
+import type { NextAuthConfig } from "next-auth"; // ← tipo correto da v5
 import Google from "next-auth/providers/google";
 
-export const authConfig: NextAuthOptions = {
+export const authConfig: NextAuthConfig = {
   providers: [
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -12,7 +12,7 @@ export const authConfig: NextAuthOptions = {
     session({ session, token }) {
       if (session.user) {
         session.user.id = token.sub!;
-        session.user.role = token.role as string;
+        session.user.role = token.role;
       }
       return session;
     },

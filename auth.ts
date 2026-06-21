@@ -7,18 +7,25 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
+  // auth.ts
   callbacks: {
-    ...authConfig.callbacks,
-    async jwt({ token }) {
-      if (!token.sub) return token;
-
-      const user = await prisma.user.findUnique({
-        where: { id: token.sub },
-        select: { role: true },
-      });
-
-      if (user) token.role = user.role;
+    async jwt({ token, user }) {
+      if (user) {
+        // só busca uma vez, no login
+        const dbUser = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { role: true },
+        });
+        token.role = dbUser?.role ?? "READER";
+      }
       return token;
+    },
+    async session({ session, token }) {
+      if (session.user && token.sub) {
+        session.user.id = token.sub;
+        session.user.role = (token.role as string) ?? "READER";
+      }
+      return session;
     },
   },
   events: {

@@ -3,10 +3,18 @@ import Link from "next/link";
 import { KnowledgeLine } from "@/components/shared/knowledge-line";
 import { Button } from "@/components/ui/button";
 import { EditorialGrid } from "../shared/editorial-grid";
+import Image from "next/image";
 
 export function Hero() {
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden">
+      <Image
+        src="/background.jpg"
+        alt=""
+        aria-hidden
+        fill
+        className="pointer-events-none object-cover opacity-10"
+      />
       <EditorialGrid />
 
       <div className="mx-auto w-full max-w-3xl px-6 lg:px-8">
@@ -22,7 +30,7 @@ export function Hero() {
         </div>
 
         {/* Título */}
-        <h1 className="mt-4 max-w-3xl mx-auto flex flex-col font-display font-black leading-[0.85] tracking-tight">
+        <h1 className="mt-4 max-w-xl mx-auto flex flex-col font-logo tracking-tight">
           <span className="text-6xl sm:text-7xl md:text-[8rem] lg:text-[9rem]">
             SEJA
           </span>
@@ -43,27 +51,6 @@ export function Hero() {
         </div>
       </div>
 
-      <span
-        className="
-          pointer-events-none
-          absolute
-          right-4
-          top-20
-          hidden
-          rotate-[-32deg]
-          font-display
-          font-black
-          leading-none
-          text-foreground/5
-          md:block
-          md:text-[12rem]
-          lg:right-24
-          lg:top-1
-          lg:text-[18rem]
-        "
-      >
-        ?
-      </span>
       <KnowledgeLine className="absolute w-full bottom-3" />
     </section>
   );

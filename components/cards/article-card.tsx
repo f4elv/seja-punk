@@ -37,10 +37,10 @@ export function ArticleCard({
           {title}
         </h3>
 
-        <p className="mt-4 text-muted">{description}</p>
+        <p className="mt-4 text-muted-foreground">{description}</p>
       </div>
 
-      <p className="mt-10 font-mono text-xs uppercase tracking-[0.3em] text-muted">
+      <p className="mt-10 font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
         {readingTime}
       </p>
     </Link>

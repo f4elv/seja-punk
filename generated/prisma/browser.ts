@@ -57,3 +57,8 @@ export type Article = Prisma.ArticleModel
  * 
  */
 export type ArticleTag = Prisma.ArticleTagModel
+/**
+ * Model Comment
+ * 
+ */
+export type Comment = Prisma.CommentModel

@@ -1,9 +1,12 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/auth-guard";
 import { createDomainSchema, updateDomainSchema } from "@/lib/schemas/domain";
 
 export async function createDomain(_prev: unknown, formData: FormData) {
+  await requireAdmin();
+
   const parsed = createDomainSchema.safeParse({
     name: formData.get("name"),
     slug: formData.get("slug"),
@@ -30,6 +33,7 @@ export async function updateDomain(data: {
   slug: string;
   description?: string | null;
 }) {
+  await requireAdmin();
   await prisma.domain.update({
     where: { id: data.id },
     data: {
@@ -43,6 +47,7 @@ export async function updateDomain(data: {
 }
 
 export async function deleteDomain(id: string) {
+  await requireAdmin();
   const hasArticles = await prisma.article.findFirst({
     where: { domainId: id },
   });

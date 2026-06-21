@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @theme inline {
+  --font-logo: var(--font-logo);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -40,59 +42,65 @@
 :root {
   --radius: 0.75rem;
 
-  --background: 36 25% 94%;
-  --foreground: 240 11% 12%;
+  /* fundo off-white frio, quase cinza */
+  --background: 220 8% 92%;
+  --foreground: 0 6% 8%;
 
   --card: 0 0% 100%;
-  --card-foreground: 240 11% 12%;
+  --card-foreground: 0 6% 8%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 240 11% 12%;
+  --popover-foreground: 0 6% 8%;
 
-  --primary: 4 79% 54%;
-  --primary-foreground: 36 25% 94%;
+  /* vermelho sangue */
+  --primary: 0 85% 38%;
+  --primary-foreground: 0 0% 97%;
 
-  --secondary: 54 83% 68%;
-  --secondary-foreground: 240 11% 12%;
+  /* vermelho mais claro como secundário */
+  --secondary: 0 60% 70%;
+  --secondary-foreground: 0 6% 8%;
 
-  --muted: 36 12% 88%;
-  --muted-foreground: 240 5% 45%;
+  --muted: 220 6% 86%;
+  --muted-foreground: 220 4% 42%;
 
-  --accent: 36 12% 90%;
-  --accent-foreground: 240 11% 12%;
+  --accent: 220 6% 88%;
+  --accent-foreground: 0 6% 8%;
 
-  --border: 36 10% 84%;
-  --input: 36 10% 84%;
+  --border: 220 6% 82%;
+  --input: 220 6% 82%;
 
-  --ring: 4 79% 54%;
+  --ring: 0 85% 38%;
 }
 
 .dark {
-  --background: 240 11% 12%;
-  --foreground: 36 25% 94%;
+  /* quase preto com leve tom frio */
+  --background: 220 8% 7%;
+  --foreground: 0 0% 92%;
 
-  --card: 240 10% 16%;
-  --card-foreground: 36 25% 94%;
+  /* card levemente mais claro que o fundo */
+  --card: 220 8% 11%;
+  --card-foreground: 0 0% 92%;
 
-  --popover: 240 10% 16%;
-  --popover-foreground: 36 25% 94%;
+  --popover: 220 8% 11%;
+  --popover-foreground: 0 0% 92%;
 
-  --primary: 4 79% 54%;
-  --primary-foreground: 36 25% 94%;
+  /* vermelho sangue — igual ao light, cor de marca */
+  --primary: 0 85% 38%;
+  --primary-foreground: 0 0% 97%;
 
-  --secondary: 54 83% 68%;
-  --secondary-foreground: 240 11% 12%;
+  --secondary: 0 60% 70%;
+  --secondary-foreground: 0 6% 8%;
 
-  --muted: 240 8% 22%;
-  --muted-foreground: 240 5% 70%;
+  --muted: 220 6% 16%;
+  --muted-foreground: 220 4% 58%;
 
-  --accent: 240 8% 22%;
-  --accent-foreground: 36 25% 94%;
+  --accent: 220 6% 16%;
+  --accent-foreground: 0 0% 92%;
 
-  --border: 240 8% 24%;
-  --input: 240 8% 24%;
+  --border: 220 6% 18%;
+  --input: 220 6% 18%;
 
-  --ring: 4 79% 54%;
+  --ring: 0 85% 38%;
 }
 
 @layer base {

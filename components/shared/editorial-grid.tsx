@@ -1,16 +1,14 @@
 export function EditorialGrid() {
   return (
     <div
-      className="
-        pointer-events-none
-        absolute
-        inset-0
-        -z-10
-        opacity-90
-
-        bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)]
-        bg-size-64px_64px
-      "
+      className="pointer-events-none absolute inset-0"
+      style={{
+        backgroundImage: `
+            linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px)
+          `,
+        backgroundSize: "48px 48px",
+      }}
     />
   );
 }

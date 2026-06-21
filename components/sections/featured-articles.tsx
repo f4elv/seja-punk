@@ -1,31 +1,24 @@
 import { ArticleCard } from "@/components/cards/article-card";
+import { prisma } from "@/lib/prisma";
 
-const articles = [
-  {
-    title: "O que realmente é um algoritmo?",
-    description:
-      "Uma visão intuitiva sobre algoritmos antes mesmo de escrever código.",
-    readingTime: "8 min",
-    domain: "Programação",
-    href: "/artigos/algoritmos",
-  },
-  {
-    title: "Por que questionamos tudo?",
-    description: "A curiosidade como motor da filosofia e da ciência.",
-    readingTime: "6 min",
-    domain: "Filosofia",
-    href: "/artigos/questionar",
-  },
-  {
-    title: "Como aprendemos coisas difíceis",
-    description: "Os mecanismos cognitivos por trás do aprendizado profundo.",
-    readingTime: "10 min",
-    domain: "Ciência",
-    href: "/artigos/aprendizado",
-  },
-];
+async function getLatestArticles() {
+  return prisma.article.findMany({
+    where: { published: true },
+    orderBy: { createdAt: "desc" },
+    take: 6,
+    include: {
+      domain: { select: { name: true } },
+    },
+  });
+}
 
-export function FeaturedArticles() {
+export async function FeaturedArticles() {
+  const articles = await getLatestArticles();
+
+  if (articles.length === 0) return null;
+
+  const words = (content: string) => content.trim().split(/\s+/).length;
+
   return (
     <section className="border-t border-border py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -34,13 +27,26 @@ export function FeaturedArticles() {
         </p>
 
         <h2 className="mt-6 font-display text-6xl font-black">
-          Comece por aqui
+          Últimos artigos publicados
         </h2>
 
         <div className="mt-20 grid gap-8 lg:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard key={article.title} {...article} />
-          ))}
+          {articles.map((article) => {
+            const minutes = Math.max(
+              1,
+              Math.round(words(article.content) / 200),
+            );
+            return (
+              <ArticleCard
+                key={article.id}
+                title={article.title}
+                description={article.excerpt ?? ""}
+                readingTime={`${minutes} min de leitura`}
+                domain={article.domain.name}
+                href={`/artigos/${article.slug}`}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

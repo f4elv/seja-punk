@@ -2,12 +2,17 @@ import Link from "next/link";
 
 const links = [
   {
+    label: "Explorar",
+    href: "/explorar",
+  },
+  {
     label: "Manifesto",
     href: "/manifesto",
   },
+
   {
-    label: "Explorar",
-    href: "/explorar",
+    label: "Sobre",
+    href: "/sobre",
   },
 ];
 

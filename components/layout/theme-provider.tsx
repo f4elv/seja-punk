@@ -10,6 +10,7 @@ export function ThemeProvider({ children }: React.PropsWithChildren) {
       defaultTheme="dark"
       enableSystem={false}
       disableTransitionOnChange
+      scriptProps={{ "data-cfasync": "false" } as any}
     >
       {children}
     </NextThemesProvider>

@@ -1,28 +1,27 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
+import { Rubik_Dirt, Special_Elite } from "next/font/google";
 
 import { ThemeProvider } from "@/components/layout/theme-provider";
 
 import "./globals.css";
 
-const archivo = Archivo({
+const logoFont = localFont({
+  src: "../public/fonts/Another Danger Slanted - Demo.otf",
+  variable: "--font-logo",
+});
+
+const displayFont = Rubik_Dirt({
   subsets: ["latin"],
+  weight: ["400"],
   variable: "--font-display",
-  weight: ["800", "900"],
 });
 
-const plexSans = IBM_Plex_Sans({
+const bodyFont = Special_Elite({
   subsets: ["latin"],
+  weight: ["400"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
 });
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500"],
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Seja Punk",
@@ -39,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}
+        className={`${logoFont.variable} ${displayFont.variable} ${bodyFont.variable}`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

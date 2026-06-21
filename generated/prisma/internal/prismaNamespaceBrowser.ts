@@ -58,7 +58,8 @@ export const ModelName = {
   Domain: 'Domain',
   Tag: 'Tag',
   Article: 'Article',
-  ArticleTag: 'ArticleTag'
+  ArticleTag: 'ArticleTag',
+  Comment: 'Comment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -155,7 +156,6 @@ export const ArticleScalarFieldEnum = {
   slug: 'slug',
   excerpt: 'excerpt',
   content: 'content',
-  coverImage: 'coverImage',
   published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -171,6 +171,18 @@ export const ArticleTagScalarFieldEnum = {
 } as const
 
 export type ArticleTagScalarFieldEnum = (typeof ArticleTagScalarFieldEnum)[keyof typeof ArticleTagScalarFieldEnum]
+
+
+export const CommentScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  articleId: 'articleId',
+  userId: 'userId'
+} as const
+
+export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
 
 
 export const SortOrder = {

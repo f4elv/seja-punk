@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { requireAdmin } from "@/lib/auth-guard";
+import { MobileHeader, SidebarContent } from "@/components/layout/sidebar";
 
 export default async function DashboardLayout({
   children,
@@ -9,26 +9,20 @@ export default async function DashboardLayout({
   await requireAdmin();
 
   return (
-    <div className="flex min-h-screen">
-      {/* Sidebar */}
-      <aside className="w-64 border-r p-4 space-y-4">
-        <h1 className="text-lg font-bold">SEJA PUNK</h1>
+    <div className="min-h-screen bg-muted/30">
+      {/* mobile: topbar + drawer */}
+      <div className="md:hidden">
+        <MobileHeader />
+      </div>
 
-        <nav className="space-y-2 text-sm">
-          <Link href="/dashboard">Visão geral</Link>
+      {/* desktop: sidebar + conteúdo lado a lado */}
+      <div className="md:flex md:min-h-screen">
+        <aside className="hidden md:flex w-56 shrink-0 flex-col border-r border-border bg-card px-3 py-6 gap-4">
+          <SidebarContent />
+        </aside>
 
-          <Link href="/dashboard/articles">Artigos</Link>
-
-          <Link href="/dashboard/domains">Domínios</Link>
-
-          <Link href="/dashboard/tags">Tags</Link>
-
-          <Link href="/dashboard/users">Usuários</Link>
-        </nav>
-      </aside>
-
-      {/* Conteúdo */}
-      <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-4 md:p-8 min-w-0">{children}</main>
+      </div>
     </div>
   );
 }
