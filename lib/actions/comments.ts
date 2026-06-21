@@ -25,7 +25,7 @@ export async function createComment(_: unknown, formData: FormData) {
     slug: formData.get("slug"),
   });
 
-  if (!parsed.success) return { error: parsed.error.errors[0].message };
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const { content, articleId, slug } = parsed.data;
 
