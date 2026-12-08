@@ -67,28 +67,6 @@ export function ExplorarClient({
     <div className="relative min-h-screen">
       <EditorialGrid />
 
-      {/* Hero da página */}
-      <section className="relative px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <BackButton />
-          <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-primary">
-            Explorar
-          </p>
-          <h1 className="mt-4 font-display text-6xl font-black leading-[0.85] tracking-tight sm:text-7xl md:text-[8rem]">
-            TUDO
-            <span className="-rotate-3 ml-4 inline-block text-primary">
-              AQUI
-            </span>
-          </h1>
-          <p className="mt-6 max-w-md text-muted-foreground">
-            {articles.length} {articles.length === 1 ? "artigo" : "artigos"}
-            {hasFilter ? " encontrados" : " publicados"}
-          </p>
-        </div>
-      </section>
-
-      <KnowledgeLine className="relative" />
-
       <section className="relative mx-auto max-w-6xl px-6 py-16 lg:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
           {/* Sidebar de filtros */}

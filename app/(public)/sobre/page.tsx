@@ -75,8 +75,6 @@ export default function SobrePage() {
           </p>
         </div>
 
-        <KnowledgeLine className="my-12" />
-
         <div className="flex items-end justify-between">
           <div>
             <p className="font-mono text-sm tracking-[0.1rem] text-muted-foreground">

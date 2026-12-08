@@ -5,10 +5,6 @@ const links = [
     label: "Explorar",
     href: "/explorar",
   },
-  {
-    label: "Manifesto",
-    href: "/manifesto",
-  },
 
   {
     label: "Sobre",
